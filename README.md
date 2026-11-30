@@ -10,8 +10,8 @@
 [![License: BSD 3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
 [![npm version](https://img.shields.io/npm/v/@dufeut/uizy.svg)](https://www.npmjs.com/package/@dufeut/uizy)
 
-[Documentation](https://dufeutech.github.io/uizy/) |
-[GitHub](https://github.com/dufeutech/uizy)
+[Documentation](https://dufeut.github.io/uizy/) |
+[GitHub](https://github.com/dufeut/uizy)
 
 </div>
 

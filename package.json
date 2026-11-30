@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "description": "Micro utility-first CSS framework with reactive web components and state management.",
   "license": "BSD-3-Clause",
-  "author": "dufeutech",
+  "author": "dufeut",
   "main": "dist/index.js",
   "module": "dist/index.js",
   "style": "dist/index.css",
@@ -45,7 +45,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dufeutech/uizy.git"
+    "url": "git+https://github.com/dufeut/uizy.git"
   },
   "keywords": [
     "css",
@@ -59,9 +59,9 @@
     "reactive"
   ],
   "bugs": {
-    "url": "https://github.com/dufeutech/uizy/issues"
+    "url": "https://github.com/dufeut/uizy/issues"
   },
-  "homepage": "https://github.com/dufeutech/uizy#readme",
+  "homepage": "https://github.com/dufeut/uizy#readme",
   "files": [
     "dist"
   ]

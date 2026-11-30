@@ -13,7 +13,7 @@ export const config = {
   // URLs
   npm: "@dufeut/uizy",
   cdn: "https://unpkg.com/@dufeut/uizy/dist/index.css",
-  github: "https://github.com/dufeutech/uizy",
+  github: "https://github.com/dufeut/uizy",
 
   // Base path
   base: BASE,

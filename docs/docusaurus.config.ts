@@ -11,10 +11,10 @@ const config: Config = {
     v4: true,
   },
 
-  url: "https://dufeutech.github.io",
+  url: "https://dufeut.github.io",
   baseUrl: "/uizy/",
 
-  organizationName: "dufeutech",
+  organizationName: "dufeut",
   projectName: "uizy",
   trailingSlash: false,
 
@@ -32,7 +32,7 @@ const config: Config = {
         docs: {
           routeBasePath: "/",
           sidebarPath: "./sidebars.ts",
-          editUrl: "https://github.com/dufeutech/uizy/tree/main/docs/",
+          editUrl: "https://github.com/dufeut/uizy/tree/main/docs/",
         },
         blog: false,
         theme: {
@@ -71,7 +71,7 @@ const config: Config = {
       },
       items: [
         {
-          href: "https://github.com/dufeutech/uizy",
+          href: "https://github.com/dufeut/uizy",
           label: "GitHub",
           position: "right",
         },
@@ -115,7 +115,7 @@ const config: Config = {
           items: [
             {
               label: "GitHub",
-              href: "https://github.com/dufeutech/uizy",
+              href: "https://github.com/dufeut/uizy",
             },
             {
               label: "NPM",
