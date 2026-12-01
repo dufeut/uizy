@@ -5,6 +5,7 @@ import {
   type DirectiveContext,
   type DirectiveBinding,
 } from "./components.ts";
+import { afterToggle, sync as syncDrawers, targetOf } from "./drawers.ts";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                              */
@@ -204,13 +205,18 @@ class UizyHeader extends BaseElement {
       CLASS.FLEX_SB,
       CLASS.HEADER,
       shadowClass("b", this.getShadowLevel()),
+      clipClasses(this.clip),
     ]);
   }
 }
 
 class UizyFooter extends BaseElement {
   connectedCallback() {
-    this.updateClass([CLASS.FOOTER, shadowClass("t", this.getShadowLevel())]);
+    this.updateClass([
+      CLASS.FOOTER,
+      shadowClass("t", this.getShadowLevel()),
+      clipClasses(this.clip),
+    ]);
   }
 }
 
@@ -273,9 +279,16 @@ class UizyApp extends BaseElement {
     open?: boolean | null,
     full?: boolean
   ): void {
-    const isHidden = el.style.display === "none";
-    el.style.display = open ?? !isHidden ? "block" : "none";
     el.classList.toggle(CLASS.FULL, Boolean(full));
+    // null = auto mode: the overlay follows the temporary drawers' state
+    if (open === null) {
+      el.setAttribute("auto", "");
+      syncDrawers();
+      return;
+    }
+    el.removeAttribute("auto");
+    const isHidden = el.style.display === "none";
+    el.style.display = open ?? isHidden ? "block" : "none";
   }
 
   private toggleDrawer(el: HTMLElement, open?: boolean | null): void {
@@ -355,6 +368,9 @@ class UizyToggle extends BaseElement {
 
     if (!this.hasAttribute("tabindex")) this.setAttribute("tabindex", "0");
     if (!this.hasAttribute("role")) this.setAttribute("role", "button");
+    if (!this.hasAttribute("aria-label") && !this.hasAttribute("aria-labelledby")) {
+      this.setAttribute("aria-label", "Toggle menu");
+    }
     this.style.cursor = "pointer";
 
     const handleActivate = () => this.toggle();
@@ -394,10 +410,10 @@ class UizyToggle extends BaseElement {
     const target = this.getTarget();
     if (!app || !target) return;
 
-    app.action(target, ({ set, self }) => {
+    app.action(target, ({ set }) => {
       set();
-      const isOpen = self.classList.contains(CLASS.DRAWER_OPEN);
-      this.classList.toggle("uizy-toggle--active", isOpen);
+      const drawer = targetOf(this);
+      if (drawer) afterToggle(this, drawer);
     });
   }
 }

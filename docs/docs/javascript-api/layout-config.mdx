@@ -51,6 +51,7 @@ uizy.layout({
     width: 768, // Or custom width in pixels
     main: true, // Adjust main content margins
     header: true, // Adjust header margins
+    footer: true, // Adjust footer margins
     top: true, // Adjust top clipping
     bottom: false, // Adjust bottom clipping
     left: true, // Reset left margins on mobile
@@ -90,11 +91,16 @@ uizy.layout({
 | `width`  | `number`  | `0`     | Custom breakpoint width in pixels                  |
 | `main`   | `boolean` | `true`  | Adjust main content margins                        |
 | `header` | `boolean` | `true`  | Adjust header margins                              |
+| `footer` | `boolean` | `true`  | Adjust footer margins                              |
 | `top`    | `boolean` | `false` | Adjust top clipping                                |
 | `bottom` | `boolean` | `false` | Adjust bottom clipping                             |
 | `left`   | `boolean` | `false` | Reset left margins below breakpoint                |
 | `right`  | `boolean` | `false` | Reset right margins below breakpoint               |
 | `drawer` | `boolean` | `true`  | Close open drawers below breakpoint, re-open above |
+
+"Below the breakpoint" means the viewport is **narrower** than its width (`< 768px` for `md`). This matches
+the `d-{bp}-*` utilities, which apply from the breakpoint width up. So `d-md-none` on a menu button
+and `breakpoint: { name: "md" }` switch at exactly the same width.
 
 ### Named Breakpoints
 

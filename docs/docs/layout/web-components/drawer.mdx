@@ -18,6 +18,7 @@ Animated slide-in panels for navigation, sidebars, or contextual content.
 | `clip-top`    | Clip below header                      |
 | `clip-bottom` | Clip above footer                      |
 | `clip-system` | Clip below system bar only             |
+| `autoclose`   | Close after a link inside is clicked (temporary drawers only) |
 
 ## Usage
 
@@ -150,12 +151,34 @@ app.action("left.mini", ({ set }) => set());
 You can have multiple drawers on each side - typically a full drawer and a mini drawer for different screen sizes or states.
 :::
 
+## Accessibility & Temporary Drawers
+
+A drawer is **temporary** (a modal menu) when it was not declared `open`, or when the
+viewport is below the layout breakpoint. Uizy keeps drawers accessible however they
+are opened or closed:
+
+- A closed drawer is `inert`, so keyboard users can't tab into links that are off-screen.
+- Opening a temporary drawer with `<uizy-toggle>` moves focus to its first link or button.
+- **Escape** closes temporary drawers and returns focus to the toggle.
+- With an [auto overlay](./overlay#auto-mode), clicking the overlay closes them.
+- With `autoclose`, clicking a link inside a temporary drawer closes it. Use this for mobile
+  navigation menus.
+
+Drawers declared `open` above the breakpoint (desktop sidebars) are not temporary:
+Escape and overlay clicks leave them alone.
+
+```html
+<uizy-drawer open autoclose clip-top>
+  <nav>…</nav>
+</uizy-drawer>
+```
+
 ## Responsive Behavior
 
 When the `breakpoint.drawer` option is enabled (default: `true`), drawers declared with `open` automatically respond to viewport changes:
 
-- **Below breakpoint**: The `open` state is removed — drawers start closed on mobile
-- **Above breakpoint**: The `open` state is restored — drawers re-open on desktop
+- **Below breakpoint** (viewport narrower than the breakpoint width): the `open` state is removed and drawers start closed on mobile
+- **Above breakpoint**: the `open` state is restored and drawers re-open on desktop. Temporary drawers left open (a mobile menu) are closed
 - **Manual toggle**: `action()` calls still work normally at any viewport size
 
 ```html

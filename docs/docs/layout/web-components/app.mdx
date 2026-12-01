@@ -13,6 +13,8 @@ The root container that manages all layout components. Required for the JavaScri
 | -------------------- | ------------------------------------------------------- |
 | `id`                 | Required for accessing via `uizy.get()`                 |
 | `class="uizy-ready"` | Reveals the app (added automatically by `uizy.start()`) |
+| `ready`              | Visible from the first paint, even before (or without) JavaScript |
+| `scroll="page"`      | Page-scroll mode: the window scrolls instead of `<uizy-main>` |
 
 ## Usage
 
@@ -109,6 +111,29 @@ app.action("overlay", ({ set }) => set(null));
 </script>
 ```
 
+## Page Scroll Mode
+
+By default `<uizy-app>` is an app shell: `<uizy-main>` is fixed to the viewport and
+scrolls on its own. For content sites (landing pages, docs, blogs), use
+`scroll="page"` so the **document** scrolls instead:
+
+```html
+<uizy-app scroll="page">
+  <uizy-header>…</uizy-header>
+  <uizy-drawer open clip-top>Navigation</uizy-drawer>
+  <uizy-main clip-top clip-left>Long content…</uizy-main>
+  <uizy-footer clip-left>Footer</uizy-footer>
+</uizy-app>
+```
+
+- The header, system bar and drawers stay fixed.
+- `<uizy-main>` and `<uizy-footer>` are in normal flow. `clip-top`, `clip-left` and
+  `clip-right` become margins, and the breakpoint still resets them on mobile.
+- The footer sits at the bottom of short pages and after the content on long ones.
+- Native scrolling keeps working: the mobile address bar collapses, scroll position
+  is restored and anchor links work.
+- `clip-bottom` on drawers has no effect, because the footer scrolls with the page.
+
 ## Ready Gate
 
 The `<uizy-app>` element is hidden by default (`visibility: hidden`) and revealed after `uizy.start()` completes initialization. This prevents a layout flash where elements (especially drawers) briefly appear in their initial state before JavaScript adjusts them.
@@ -118,6 +143,16 @@ The `<uizy-app>` element is hidden by default (`visibility: hidden`) and reveale
 1. CSS hides `uizy-app` and disables all transitions inside it
 2. `uizy.start()` runs: registers components, resets drawers based on breakpoint, runs your `onReady` callback
 3. The `uizy-ready` class is added after the next animation frame — the layout appears instantly in its final state
+
+### Visible without JavaScript
+
+Add the `ready` attribute to show the app from the first paint. If the script fails
+to load, the content is still readable. Transitions stay disabled until
+`uizy.start()` adds `uizy-ready`.
+
+```html
+<uizy-app scroll="page" ready>…</uizy-app>
+```
 
 ### CSS-only usage
 
