@@ -25,6 +25,7 @@ export interface BreakpointConfig {
   right: boolean;
   main: boolean;
   header: boolean;
+  footer: boolean;
   drawer: boolean;
 }
 
@@ -62,6 +63,7 @@ const DEFAULT_BREAKPOINT: BreakpointConfig = {
   left: true,
   right: true,
   header: true,
+  footer: true,
   main: true,
   drawer: true,
 };
@@ -137,8 +139,10 @@ function setBreakPoint(bp: BreakpointConfig): string {
   const margin = marginRules.join(" ");
   if (bp.main) allRules.push(`.uizy-main { ${margin} }`);
   if (bp.header) allRules.push(`.uizy-header { ${margin} }`);
+  if (bp.footer) allRules.push(`.uizy-footer { ${margin} }`);
   const rules = allRules.join(" ");
-  return `@media (max-width: ${width}px) {${rules}.uizy-drawer { ${drawerRules.join(" ")} }}`;
+  // Below the breakpoint, matching the CSS `d-{bp}-*` utilities (min-width: bp)
+  return `@media (max-width: ${width - 1}px) {${rules}.uizy-drawer { ${drawerRules.join(" ")} }}`;
 }
 
 /* ------------------------------------------------------------------ */

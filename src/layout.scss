@@ -76,7 +76,8 @@ uizy-app {
     transition: none !important;
   }
 
-  &.uizy-ready {
+  &.uizy-ready,
+  &[ready] {
     visibility: visible;
   }
 }
@@ -339,4 +340,50 @@ uizy-app {
   z-index: layout-get(overlay, layer);
   opacity: layout-get(overlay, opacity);
   background-color: layout-get(overlay, color);
+}
+
+// ==========================
+// Page Scroll Mode
+// ==========================
+// <uizy-app scroll="page">: the document scrolls instead of uizy-main.
+// Header, system bar and drawers stay fixed; main and footer are in normal
+// flow, so native mobile scrolling (collapsing address bar, scroll restore,
+// anchors) keeps working. clip-top/clip-left/clip-right become margins.
+uizy-app[scroll="page"] {
+  // Footer sits at the bottom on short pages, after the content on long ones
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+
+  .uizy-main,
+  .uizy-footer {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto;
+    right: auto;
+  }
+
+  .uizy-main {
+    flex: 1 0 auto;
+    height: auto !important;
+  }
+
+  .uizy-main.uizy-clip-system-bar {
+    margin-top: layout-get(system-bar, height);
+  }
+
+  .uizy-main.uizy-clip-top {
+    margin-top: calc(#{layout-get(system-bar, height)} + #{layout-get(header, height)});
+  }
+
+  .uizy-footer {
+    height: auto;
+    min-height: layout-get(footer, height);
+  }
+
+  // The footer scrolls with the page, so drawers have nothing to clip below
+  .uizy-drawer.uizy-clip-bottom {
+    bottom: 0;
+  }
 }

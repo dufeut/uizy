@@ -13,6 +13,7 @@ Semi-transparent backdrop for modals, drawers, and focus states.
 | ------------- | --------------------- |
 | `clip-top`    | Position below header |
 | `clip-bottom` | Position above footer |
+| `auto`        | Auto mode: follows temporary drawers (see below) |
 
 ## Usage
 
@@ -45,6 +46,22 @@ app.action("overlay", ({ set }) => set(false));
 app.action("overlay", ({ set }) => set());
 
 // Auto mode (follows drawer state)
+app.action("overlay", ({ set }) => set(null));
+```
+
+## Auto Mode
+
+In auto mode the overlay shows while a [temporary drawer](./drawer#accessibility--temporary-drawers)
+is open and hides when it closes. Clicking the overlay closes those drawers. Enable it
+declaratively:
+
+```html
+<uizy-overlay auto clip-top></uizy-overlay>
+```
+
+or at runtime with `set(null)`. Calling `set(true)`, `set(false)` or `set()` switches back to manual control.
+
+```javascript
 app.action("overlay", ({ set }) => set(null));
 ```
 
